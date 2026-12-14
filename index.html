@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Camera Test</title>
+
+<style>
+body{
+  font-family:sans-serif;
+  text-align:center;
+  margin:20px;
+}
+
+button{
+  font-size:18px;
+  padding:10px 20px;
+}
+
+video{
+  width:100%;
+  max-width:500px;
+  margin-top:20px;
+  border:1px solid #ccc;
+}
+
+#log{
+  margin-top:20px;
+  color:red;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Camera Test</h2>
+
+<button id="startBtn">
+カメラ起動
+</button>
+
+<br>
+
+<video
+  id="video"
+  autoplay
+  playsinline
+></video>
+
+<div id="log"></div>
+
+<script>
+
+const btn = document.getElementById('startBtn');
+const video = document.getElementById('video');
+const log = document.getElementById('log');
+
+btn.addEventListener('click', async () => {
+
+  try {
+
+    log.textContent = '';
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: 'environment'
+        }
+      });
+
+    video.srcObject = stream;
+
+    log.textContent =
+      'カメラ起動成功';
+
+  } catch(err) {
+
+    log.textContent =
+      err.name + '\n' +
+      err.message;
+
+    console.error(err);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
