@@ -1,0 +1,19 @@
+body{
+    margin:0;
+    background:#000;
+}
+
+.container{
+    width:100%;
+    text-align:center;
+}
+
+video{
+    width:100vw;
+    max-width:600px;
+}
+
+#status{
+    color:#fff;
+    padding:10px;
+}
